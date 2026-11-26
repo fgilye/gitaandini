@@ -264,11 +264,11 @@ function FileUploadField({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 10 * 1024 * 1024) {
+    if (file.size > 4 * 1024 * 1024) {
       Swal.fire({
         icon: 'error',
         title: 'Ukuran File Terlalu Besar',
-        text: 'File yang diunggah tidak boleh lebih dari 10 MB.',
+        text: 'File yang diunggah tidak boleh lebih dari 4 MB.',
         confirmButtonColor: '#d33',
         confirmButtonText: 'OK'
       });
@@ -286,7 +286,7 @@ function FileUploadField({
       Swal.fire({
         icon: 'error',
         title: 'Oops...',
-        text: 'Gagal mengunggah file',
+        text: err instanceof Error && err.message ? err.message : 'Gagal mengunggah file',
       });
     } finally {
       setIsUploading(false);
@@ -643,11 +643,11 @@ function GalleryEditor({ defaultValue, name = "gallery", uploadAction }: { defau
     const file = e.target.files?.[0];
     if (!file || !uploadAction) return;
     
-    if (file.size > 10 * 1024 * 1024) {
+    if (file.size > 4 * 1024 * 1024) {
       Swal.fire({
         icon: 'error',
         title: 'Ukuran Gambar Terlalu Besar',
-        text: 'Gambar yang diunggah tidak boleh lebih dari 10 MB.',
+        text: 'Gambar yang diunggah tidak boleh lebih dari 4 MB.',
         confirmButtonColor: '#d33',
         confirmButtonText: 'OK'
       });
@@ -668,7 +668,7 @@ function GalleryEditor({ defaultValue, name = "gallery", uploadAction }: { defau
       Swal.fire({
         icon: 'error',
         title: 'Oops...',
-        text: 'Gagal mengunggah gambar',
+        text: err instanceof Error && err.message ? err.message : 'Gagal mengunggah gambar',
       });
       console.error(err);
     } finally {

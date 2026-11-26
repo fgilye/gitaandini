@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/db";
 import { login as authLogin, logout as authLogout, isAuthenticated } from "@/lib/auth";
+import { uploadToSupabaseStorage } from "@/lib/storage";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -352,30 +353,33 @@ export async function runSeed() {
 export async function uploadImageAction(formData: FormData) {
   await requireAdmin();
   const file = formData.get("file") as File;
-  if (!file) {
+  if (!file || file.size === 0) {
     throw new Error("No file uploaded");
   }
 
   const bytes = await file.arrayBuffer();
   const buffer = Buffer.from(bytes);
 
-  // We need to import fs and path. We can use dynamic import or require to avoid cluttering the top.
-  const fs = require("fs/promises");
-  const path = require("path");
-
-  const uploadsDir = path.join(process.cwd(), "public", "uploads");
-  
-  try {
-    await fs.mkdir(uploadsDir, { recursive: true });
-  } catch (e) {
-    // directory might already exist
-  }
-
   const uniquePrefix = Date.now() + "-" + Math.round(Math.random() * 1e9);
   const filename = `${uniquePrefix}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
-  const filepath = path.join(uploadsDir, filename);
 
-  await fs.writeFile(filepath, buffer);
-  
+  const remoteUrl = await uploadToSupabaseStorage(file, buffer, filename);
+  if (remoteUrl) {
+    return remoteUrl;
+  }
+
+  if (process.env.VERCEL === "1") {
+    throw new Error(
+      "Supabase Storage belum dikonfigurasi. Tambahkan SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY di Environment Variables Vercel."
+    );
+  }
+
+  const fs = require("fs/promises");
+  const path = require("path");
+  const uploadsDir = path.join(process.cwd(), "public", "uploads");
+
+  await fs.mkdir(uploadsDir, { recursive: true });
+  await fs.writeFile(path.join(uploadsDir, filename), buffer);
+
   return `/uploads/${filename}`;
 }
