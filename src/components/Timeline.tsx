@@ -157,6 +157,27 @@ export default function Timeline({ items }: { items?: any[] }) {
                   </p>
                 </div>
 
+                {/* Highlights */}
+                {activeExp.highlights && activeExp.highlights.filter(Boolean).length > 0 && (
+                  <div className="mt-8">
+                    <h4 className="text-xs font-mono uppercase tracking-widest font-bold text-white mb-4 flex items-center gap-2">
+                      <CheckSquare size={14} className="text-emerald-400" />
+                      {t("Poin Kontribusi & Pencapaian", "Key Contributions & Highlights")}
+                    </h4>
+                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {activeExp.highlights.filter(Boolean).map((item: string, idx: number) => (
+                        <li
+                          key={idx}
+                          className="bg-black/20 border border-white/10 rounded-2xl px-4 py-3 text-xs text-[#FAF6EE]/90 leading-relaxed font-sans flex items-start gap-2.5"
+                        >
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
                 {/* Photo Gallery Grid */}
                 {activeExp.gallery && activeExp.gallery.length > 0 && (
                   <div className="mt-10">
