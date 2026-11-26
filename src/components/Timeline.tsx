@@ -112,7 +112,7 @@ export default function Timeline({ items }: { items?: any[] }) {
       {/* Details Popup Modal */}
       <AnimatePresence>
         {activeExp && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -125,10 +125,10 @@ export default function Timeline({ items }: { items?: any[] }) {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative z-10 max-w-5xl w-full rounded-3xl border border-[#FAF6EE]/10 overflow-hidden bg-[#6B0F0F] text-[#FAF6EE] shadow-2xl my-8 flex flex-col"
+              className="relative z-10 max-w-5xl w-full max-h-[90vh] rounded-3xl border border-[#FAF6EE]/10 overflow-hidden bg-[#6B0F0F] text-[#FAF6EE] shadow-2xl flex flex-col"
             >
               {/* Header stripes */}
-              <div className="h-2 warning-stripes-maroon-cream opacity-50" />
+              <div className="h-2 warning-stripes-maroon-cream opacity-50 shrink-0" />
 
               <button
                 onClick={() => setActiveExp(null)}
@@ -137,7 +137,7 @@ export default function Timeline({ items }: { items?: any[] }) {
                 <X size={20} />
               </button>
 
-              <div className="p-8 md:p-12">
+              <div className="p-8 md:p-12 overflow-y-auto flex-1">
                 <div className="border-b border-[#FAF6EE]/15 pb-6">
                   <span className="text-[10px] font-mono text-[#FAF6EE]/75 uppercase tracking-widest font-bold">
                     WORK EXPERIENCE
@@ -183,7 +183,7 @@ export default function Timeline({ items }: { items?: any[] }) {
                   <div className="mt-10">
                     <h4 className="text-xs font-mono uppercase tracking-widest font-bold text-white mb-6 flex items-center gap-2">
                       <span className="h-1.5 w-1.5 bg-emerald-400 rounded-full animate-ping" />
-                      Dokumentasi Foto Lapangan K3
+                      {t("Dokumentasi Foto Lapangan K3", "OHS Field Photo Documentation")}
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       {activeExp.gallery.map((item: any, idx: number) => (
@@ -214,7 +214,7 @@ export default function Timeline({ items }: { items?: any[] }) {
                     onClick={() => setActiveExp(null)}
                     className="px-6 py-3 bg-[#FAF6EE] hover:bg-white text-[#6B0F0F] text-xs font-bold font-mono tracking-wider uppercase rounded-2xl cursor-pointer transition-colors shadow-lg"
                   >
-                    Tutup Dokumentasi
+                    {t("Tutup Dokumentasi", "Close Documentation")}
                   </button>
                 </div>
               </div>

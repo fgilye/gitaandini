@@ -15,7 +15,7 @@ interface LanguageContextProps {
 const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("id");
+  const [language, setLanguageState] = useState<Language>("en");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   if (!mounted) {
     // Return placeholder markup during SSR hydration to avoid mismatch
     return (
-      <LanguageContext.Provider value={{ language: "id", setLanguage: () => {}, t: (idText) => idText }}>
+      <LanguageContext.Provider value={{ language: "en", setLanguage: () => {}, t: (_idText, enText) => enText }}>
         {children}
       </LanguageContext.Provider>
     );
