@@ -187,7 +187,7 @@ export default function Timeline({ items }: { items?: any[] }) {
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       {activeExp.gallery.map((item: any, idx: number) => (
-                        <div key={idx} className="bg-black/20 border border-white/5 p-4 rounded-2xl flex flex-col justify-between">
+                        <div key={idx} className="bg-black/20 border border-white/5 p-4 rounded-2xl flex flex-col">
                           <div className="relative aspect-[4/3] w-full bg-black/40 overflow-hidden rounded-xl border border-white/10 shadow-inner group">
                             <img
                               src={item.img}
